@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  name      String
+  password  String
+  role      String   @default("ENGINEER")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  assignedTickets Ticket[]
+  messages        Message[]
+}
+
+model Ticket {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  category    String   // HARDWARE, SOFTWARE, NETWORK, ACCESS, OTHER
+  priority    String   // LOW, MEDIUM, HIGH, CRITICAL
+  status      String   @default("OPEN") // OPEN, IN_PROGRESS, RESOLVED
+
+  contactName  String
+  contactEmail String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  assignedToId String?
+  assignedTo   User?   @relation(fields: [assignedToId], references: [id])
+
+  attachments  Attachment[]
+  messages Message[]
+}
+
+model Attachment {
+  id        String   @id @default(uuid())
+  filename  String
+  path      String   // Path relative to public folder e.g., "/uploads/123-file.jpg"
+  mimetype  String
+  size      Int
+  createdAt DateTime @default(now())
+
+  ticketId  Int
+  ticket    Ticket   @relation(fields: [ticketId], references: [id])
+}
+
+model Message {
+  id         String   @id @default(uuid())
+  content    String
+  isInternal Boolean  @default(false)
+  createdAt  DateTime @default(now())
+
+  ticketId Int
+  ticket   Ticket @relation(fields: [ticketId], references: [id])
+
+  senderId   String?
+  sender     User?   @relation(fields: [senderId], references: [id])
+  senderName String
+}
