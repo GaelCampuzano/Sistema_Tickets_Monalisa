@@ -5,7 +5,7 @@ import useSWR, { mutate } from 'swr';
 import { useParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { Select } from '@/components/ui/select';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { TicketPriorityEnum, TicketStatusEnum, TicketStatusDisplay, TicketPriorityDisplay, TicketCategoryDisplay } from '@/lib/schemas';
 import { cn } from '@/lib/utils';
@@ -88,21 +88,29 @@ export default function TicketDetailPage() {
                 <div className="flex gap-2">
                     <Select
                         value={ticket.status}
-                        onChange={(e) => handleStatusChange(e.target.value)}
-                        className={cn("w-[140px] font-medium border-none ring-1 px-3", {
+                        onValueChange={handleStatusChange}
+                    >
+                        <SelectTrigger className={cn("w-[140px] font-medium border-none ring-1 px-3", {
                             'bg-blue-50 text-blue-700 ring-blue-200': ticket.status === 'OPEN',
                             'bg-yellow-50 text-yellow-700 ring-yellow-200': ticket.status === 'IN_PROGRESS',
                             'bg-green-50 text-green-700 ring-green-200': ticket.status === 'RESOLVED',
-                        })}
-                    >
-                        {TicketStatusEnum.options.map(s => <option key={s} value={s}>{TicketStatusDisplay[s]}</option>)}
+                        })}>
+                            <SelectValue placeholder="Estado" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {TicketStatusEnum.options.map(s => <SelectItem key={s} value={s}>{TicketStatusDisplay[s]}</SelectItem>)}
+                        </SelectContent>
                     </Select>
                     <Select
                         value={ticket.priority}
-                        onChange={(e) => handlePriorityChange(e.target.value)}
-                        className="w-[140px]"
+                        onValueChange={handlePriorityChange}
                     >
-                        {TicketPriorityEnum.options.map(p => <option key={p} value={p}>{TicketPriorityDisplay[p]}</option>)}
+                        <SelectTrigger className="w-[140px]">
+                            <SelectValue placeholder="Prioridad" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {TicketPriorityEnum.options.map(p => <SelectItem key={p} value={p}>{TicketPriorityDisplay[p]}</SelectItem>)}
+                        </SelectContent>
                     </Select>
                 </div>
             </div>

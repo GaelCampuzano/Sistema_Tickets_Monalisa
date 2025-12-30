@@ -5,7 +5,7 @@ import useSWR from 'swr';
 import Link from 'next/link';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { Select } from '@/components/ui/select';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '@/components/ui/button';
 import { TicketStatusEnum, TicketPriorityEnum, TicketStatusDisplay, TicketPriorityDisplay, TicketCategoryDisplay } from '@/lib/schemas';
 import { Search, Filter, Loader2 } from 'lucide-react';
@@ -101,19 +101,27 @@ export default function AdminDashboard() {
                     </div>
                     <Select
                         value={filters.status}
-                        onChange={(e) => handleFilterChange('status', e.target.value)}
-                        className="w-[180px]"
+                        onValueChange={(value) => handleFilterChange('status', value)}
                     >
-                        <option value="ALL">Todos los Estados</option>
-                        {TicketStatusEnum.options.map(s => <option key={s} value={s}>{TicketStatusDisplay[s]}</option>)}
+                        <SelectTrigger className="w-[180px]">
+                            <SelectValue placeholder="Estado" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="ALL">Todos los Estados</SelectItem>
+                            {TicketStatusEnum.options.map(s => <SelectItem key={s} value={s}>{TicketStatusDisplay[s]}</SelectItem>)}
+                        </SelectContent>
                     </Select>
                     <Select
                         value={filters.priority}
-                        onChange={(e) => handleFilterChange('priority', e.target.value)}
-                        className="w-[180px]"
+                        onValueChange={(value) => handleFilterChange('priority', value)}
                     >
-                        <option value="ALL">Todas las Prioridades</option>
-                        {TicketPriorityEnum.options.map(p => <option key={p} value={p}>{TicketPriorityDisplay[p]}</option>)}
+                        <SelectTrigger className="w-[180px]">
+                            <SelectValue placeholder="Prioridad" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="ALL">Todas las Prioridades</SelectItem>
+                            {TicketPriorityEnum.options.map(p => <SelectItem key={p} value={p}>{TicketPriorityDisplay[p]}</SelectItem>)}
+                        </SelectContent>
                     </Select>
                 </div>
 

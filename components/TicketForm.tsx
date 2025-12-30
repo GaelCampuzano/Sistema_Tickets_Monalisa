@@ -1,6 +1,6 @@
 'use client';
 
-import { useForm } from 'react-hook-form';
+import { useForm, Controller } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import {
     CreateTicketSchema,
@@ -13,7 +13,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Select } from '@/components/ui/select';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { AlertCircle, Loader2 } from 'lucide-react';
@@ -68,27 +68,41 @@ export function TicketForm({ onSubmit, isSubmitting = false, error = null }: Tic
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
                             <Label htmlFor="category" className="text-foreground">Categoría</Label>
-                            <Select
-                                id="category"
-                                defaultValue={TicketCategoryEnum.options[0]}
-                                {...form.register('category')}
-                            >
-                                {TicketCategoryEnum.options.map((cat) => (
-                                    <option key={cat} value={cat}>{TicketCategoryDisplay[cat]}</option>
-                                ))}
-                            </Select>
+                            <Controller
+                                control={form.control}
+                                name="category"
+                                render={({ field }) => (
+                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                        <SelectTrigger>
+                                            <SelectValue placeholder="Selecciona una categoría" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {TicketCategoryEnum.options.map((cat) => (
+                                                <SelectItem key={cat} value={cat}>{TicketCategoryDisplay[cat]}</SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                )}
+                            />
                         </div>
                         <div className="space-y-2">
                             <Label htmlFor="priority" className="text-foreground">Prioridad</Label>
-                            <Select
-                                id="priority"
-                                defaultValue={TicketPriorityEnum.options[0]}
-                                {...form.register('priority')}
-                            >
-                                {TicketPriorityEnum.options.map((prio) => (
-                                    <option key={prio} value={prio}>{TicketPriorityDisplay[prio]}</option>
-                                ))}
-                            </Select>
+                            <Controller
+                                control={form.control}
+                                name="priority"
+                                render={({ field }) => (
+                                    <Select onValueChange={field.onChange} defaultValue={field.value}>
+                                        <SelectTrigger>
+                                            <SelectValue placeholder="Selecciona una prioridad" />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            {TicketPriorityEnum.options.map((prio) => (
+                                                <SelectItem key={prio} value={prio}>{TicketPriorityDisplay[prio]}</SelectItem>
+                                            ))}
+                                        </SelectContent>
+                                    </Select>
+                                )}
+                            />
                         </div>
                     </div>
 
